@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Shopping Cart with HTML5 Storage</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body> 
+        <header>
+            <img src="assets/cart.png">
+            <h1>Shopping Cart with HTML5 Storage Project</h1>
+        </header>
+
+        <main>
+            <div class="cart-container">
+
+                <section class="left-panel">
+                    <p>Insert items and quantity for your shopping cart.</p>
+                    <form>
+                        <label for="item">Item:</label>
+                        <input type="text" id="item" placeholder="Name" minlength="3">
+
+                        <label for="quantity">Quantity:</label>
+                        <input type="number" id="quantity" placeholder="0" min="1" max="99">
+
+                        <br><br>
+
+                        <button type="button" onclick="saveItem()">Save</button>
+                        <button type="button" onclick="updateItem()">Update</button>
+                        <button type="button" onclick="deleteItem()">Delete</button>
+                    </form>
+                </section>
+
+                <section class="right-panel">
+                    <h2>Shopping List</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ShoppingList">
+                            <tr>
+                                <td><i>empty</i></td>
+                                <td><i>empty</i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br>
+                    <button onclick="clearAll()">Clear</button>
+                    <p><i>* Delete all items</i></p>
+                </section>
+            </div>
+        </main>
+
+        <script src="storage.js"></script>
+    </body>
+</html>
